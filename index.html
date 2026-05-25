@@ -725,14 +725,19 @@ function renderSettings() {
 
 function saveSettingsUrl() {
   const url = document.getElementById('settingsUrlInput').value.trim();
-  if (!url.startsWith('https://script.google.com')) {
+  if (url && !url.startsWith('https://script.google.com')) {
     showToast('Please paste a valid Google Script URL', 'error'); return;
   }
   SCRIPT_URL = url;
   localStorage.setItem('safetystock_script_url', url);
-  showToast('Connected! Syncing...');
+  if (url) {
+    showToast('Connected! Syncing...');
+    syncFromSheet();
+  } else {
+    showToast('Disconnected — using local data');
+    loadLocal();
+  }
   renderSettings();
-  syncFromSheet();
 }
 
 // ─── TOAST ───────────────────────────────────────────────────────────────────
