@@ -450,10 +450,8 @@ async function syncToSheet() {
   if (!SCRIPT_URL) { saveLocal(); return; }
   setSyncStatus('<span class="spinner"></span> Saving...', 'var(--muted2)');
   try {
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'save', items }),
-    });
+    const url = SCRIPT_URL + '?action=save&items=' + encodeURIComponent(JSON.stringify(items));
+    await fetch(url);
     saveLocal();
     setSyncStatus('✓ Saved to Google Sheets', 'var(--green)');
   } catch(e) {
